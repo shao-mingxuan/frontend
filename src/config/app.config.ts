@@ -2,8 +2,8 @@
  * 应用全局常量配置
  */
 export const APP_CONFIG = {
-  APP_NAME: 'Admin System',
-  APP_VERSION: '1.0.0',
+  APP_NAME: 'Nexus 电商中台',
+  APP_VERSION: '2.0.0',
   DEFAULT_LANGUAGE: 'zh-CN',
 
   // API

@@ -8,7 +8,7 @@ import {
   ProfileOutlined,
   SafetyOutlined,
   AppstoreOutlined,
-  ShopOutlined,
+  ShoppingOutlined,
   ShoppingCartOutlined,
   FileTextOutlined,
   ApartmentOutlined,
@@ -16,6 +16,16 @@ import {
   FileSearchOutlined,
   AuditOutlined,
   LoginOutlined,
+  CarOutlined,
+  PayCircleOutlined,
+  RollbackOutlined,
+  UnorderedListOutlined,
+  ContactsOutlined,
+  CrownOutlined,
+  GiftOutlined,
+  TagsOutlined,
+  FireOutlined,
+  BookOutlined,
 } from '@ant-design/icons';
 import type { RouteConfig } from '@/types';
 
@@ -28,20 +38,131 @@ import type { RouteConfig } from '@/types';
 export const routeConfigs: RouteConfig[] = [
   {
     path: '/dashboard',
-    name: '仪表盘',
+    name: '工作台',
     icon: React.createElement(DashboardOutlined),
     component: React.lazy(() => import('@/pages/dashboard')),
+  },
+  {
+    path: '/trade',
+    name: '交易中心',
+    icon: React.createElement(ShoppingOutlined),
+    authority: ['admin', 'order:read', 'logistics:read', 'payment:read', 'refund:read'],
+    children: [
+      {
+        path: '/trade/order',
+        name: '订单管理',
+        icon: React.createElement(ShoppingCartOutlined),
+        component: React.lazy(() => import('@/pages/order')),
+        authority: ['admin', 'order:read'],
+      },
+      {
+        path: '/trade/logistics',
+        name: '物流管理',
+        icon: React.createElement(CarOutlined),
+        component: React.lazy(() => import('@/pages/logistics')),
+        authority: ['admin', 'logistics:read'],
+      },
+      {
+        path: '/trade/payment',
+        name: '支付管理',
+        icon: React.createElement(PayCircleOutlined),
+        component: React.lazy(() => import('@/pages/payment')),
+        authority: ['admin', 'payment:read'],
+      },
+      {
+        path: '/trade/refund',
+        name: '退款售后',
+        icon: React.createElement(RollbackOutlined),
+        component: React.lazy(() => import('@/pages/refund')),
+        authority: ['admin', 'refund:read'],
+      },
+    ],
+  },
+  {
+    path: '/product',
+    name: '商品中心',
+    icon: React.createElement(AppstoreOutlined),
+    authority: ['admin', 'product:read'],
+    children: [
+      {
+        path: '/product/list',
+        name: '商品列表',
+        icon: React.createElement(UnorderedListOutlined),
+        component: React.lazy(() => import('@/pages/product')),
+        authority: ['admin', 'product:read'],
+      },
+      {
+        path: '/product/category',
+        name: '商品分类',
+        icon: React.createElement(ApartmentOutlined),
+        component: React.lazy(() => import('@/pages/product/Category')),
+        authority: ['admin', 'product:category'],
+      },
+    ],
+  },
+  {
+    path: '/member',
+    name: '会员中心',
+    icon: React.createElement(TeamOutlined),
+    authority: ['admin', 'member:read'],
+    children: [
+      {
+        path: '/member/list',
+        name: '会员列表',
+        icon: React.createElement(ContactsOutlined),
+        component: React.lazy(() => import('@/pages/member')),
+        authority: ['admin', 'member:read'],
+      },
+      {
+        path: '/member/level',
+        name: '会员等级',
+        icon: React.createElement(CrownOutlined),
+        component: React.lazy(() => import('@/pages/member/Level')),
+        authority: ['admin', 'member:read', 'member:level'],
+      },
+    ],
+  },
+  {
+    path: '/marketing',
+    name: '营销中心',
+    icon: React.createElement(GiftOutlined),
+    authority: ['admin', 'coupon:read', 'promotion:read', 'marketing:read'],
+    children: [
+      {
+        path: '/marketing/coupon',
+        name: '优惠券',
+        icon: React.createElement(TagsOutlined),
+        component: React.lazy(() => import('@/pages/marketing/Coupon')),
+        authority: ['admin', 'coupon:read', 'marketing:read'],
+      },
+      {
+        path: '/marketing/promotion',
+        name: '营销活动',
+        icon: React.createElement(FireOutlined),
+        component: React.lazy(() => import('@/pages/marketing/Promotion')),
+        authority: ['admin', 'promotion:read', 'marketing:read'],
+      },
+    ],
+  },
+  {
+    path: '/content',
+    name: '内容管理',
+    icon: React.createElement(FileTextOutlined),
+    component: React.lazy(() => import('@/pages/content')),
+    authority: ['admin', 'content:read'],
   },
   {
     path: '/user',
     name: '用户管理',
     icon: React.createElement(UserOutlined),
+    authority: ['admin', 'user:read'],
     children: [
       {
         path: '/user/list',
         name: '用户列表',
         icon: React.createElement(TeamOutlined),
         component: React.lazy(() => import('@/pages/user-management')),
+        authority: ['admin', 'user:read'],
       },
       {
         path: '/user/profile',
@@ -49,31 +170,6 @@ export const routeConfigs: RouteConfig[] = [
         icon: React.createElement(ProfileOutlined),
         component: React.lazy(() => import('@/pages/user-management/Profile')),
         hideInMenu: true,
-      },
-    ],
-  },
-  {
-    path: '/business',
-    name: '业务管理',
-    icon: React.createElement(ShopOutlined),
-    children: [
-      {
-        path: '/business/order',
-        name: '订单管理',
-        icon: React.createElement(ShoppingCartOutlined),
-        component: React.lazy(() => import('@/pages/order')),
-      },
-      {
-        path: '/business/content',
-        name: '内容管理',
-        icon: React.createElement(FileTextOutlined),
-        component: React.lazy(() => import('@/pages/content')),
-      },
-      {
-        path: '/business/customer',
-        name: '客户管理',
-        icon: React.createElement(TeamOutlined),
-        component: React.lazy(() => import('@/pages/customer')),
       },
     ],
   },
@@ -100,7 +196,7 @@ export const routeConfigs: RouteConfig[] = [
       {
         path: '/system/dict',
         name: '字典管理',
-        icon: React.createElement(AppstoreOutlined),
+        icon: React.createElement(BookOutlined),
         component: React.lazy(() => import('@/pages/system-settings/Dict')),
         authority: ['admin'],
       },
@@ -148,6 +244,11 @@ export const routeConfigs: RouteConfig[] = [
     icon: React.createElement(SettingOutlined),
     component: React.lazy(() => import('@/pages/system-settings')),
   },
+  // 兼容旧版路径
+  { path: '/business', redirect: '/trade/order', hideInMenu: true },
+  { path: '/business/order', redirect: '/trade/order', hideInMenu: true },
+  { path: '/business/content', redirect: '/content', hideInMenu: true },
+  { path: '/business/customer', redirect: '/member/list', hideInMenu: true },
 ];
 
 export default routeConfigs;

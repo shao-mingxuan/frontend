@@ -30,6 +30,8 @@ interface SearchTableProps<T extends Record<string, unknown>>
   onBatchDelete?: (keys: React.Key[]) => void;
   /** 操作列渲染 */
   toolbarExtra?: React.ReactNode;
+  /** 刷新引用：外部通过 refreshRef.current?.() 触发当前条件刷新 */
+  refreshRef?: React.MutableRefObject<(() => void) | null>;
 }
 
 /**
@@ -46,6 +48,7 @@ function SearchTable<T extends Record<string, unknown>>({
   showBatchDelete = true,
   onBatchDelete,
   toolbarExtra,
+  refreshRef,
   columns,
   ...restProps
 }: SearchTableProps<T>) {
@@ -154,6 +157,16 @@ function SearchTable<T extends Record<string, unknown>>({
   React.useEffect(() => {
     loadData({ current: 1, pageSize: 20 });
   }, []);
+
+  // 向外部暴露刷新方法
+  if (refreshRef) {
+    refreshRef.current = () =>
+      loadData({
+        current: pagination.current || 1,
+        pageSize: pagination.pageSize || 20,
+        ...searchParams,
+      });
+  }
 
   const rowSelection = {
     selectedRowKeys,

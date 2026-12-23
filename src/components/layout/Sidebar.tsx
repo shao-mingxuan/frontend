@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Layout, Menu } from 'antd';
 import type { MenuProps } from 'antd';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -24,7 +24,7 @@ const getMenuItems = (
 
   return routes
     .filter((route) => {
-      if (route.hideInMenu) return false;
+      if (route.hideInMenu || route.redirect) return false;
       if (route.authority && route.authority.length > 0) {
         return (
           userRole === 'admin' ||
@@ -35,11 +35,13 @@ const getMenuItems = (
     })
     .map((route): MenuItem => {
       if (route.children && route.children.length > 0 && !route.hideChildrenInMenu) {
+        const children = getMenuItems(route.children, route.authority);
+        if (children.length === 0) return null;
         return {
           key: route.path,
           icon: route.icon || <AppstoreOutlined />,
           label: route.name,
-          children: getMenuItems(route.children, route.authority),
+          children,
         };
       }
 
@@ -48,7 +50,8 @@ const getMenuItems = (
         icon: route.icon || <AppstoreOutlined />,
         label: route.name,
       };
-    });
+    })
+    .filter(Boolean) as MenuItem[];
 };
 
 const Sidebar: React.FC = () => {
@@ -58,10 +61,15 @@ const Sidebar: React.FC = () => {
 
   const menuItems = useMemo(() => getMenuItems(routeConfigs), []);
 
+  const parentKey = '/' + location.pathname.split('/').filter(Boolean)[0];
+  const [openKeys, setOpenKeys] = useState<string[]>(siderCollapsed ? [] : [parentKey]);
+
+  useEffect(() => {
+    if (siderCollapsed) return;
+    setOpenKeys((prev) => (prev.includes(parentKey) ? prev : [...prev, parentKey]));
+  }, [location.pathname, siderCollapsed, parentKey]);
+
   const selectedKeys = [location.pathname];
-  const openKeys = siderCollapsed
-    ? []
-    : ['/' + location.pathname.split('/').filter(Boolean)[0]];
 
   const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
     navigate(key);
@@ -79,7 +87,7 @@ const Sidebar: React.FC = () => {
     >
       <div className={styles.logo}>
         {siderCollapsed ? (
-          <span className={styles.logoMini}>AS</span>
+          <span className={styles.logoMini}>NX</span>
         ) : (
           <span className={styles.logoFull}>{APP_CONFIG.APP_NAME}</span>
         )}
@@ -88,7 +96,8 @@ const Sidebar: React.FC = () => {
         theme="dark"
         mode="inline"
         selectedKeys={selectedKeys}
-        defaultOpenKeys={openKeys}
+        openKeys={siderCollapsed ? [] : openKeys}
+        onOpenChange={(keys) => setOpenKeys(keys)}
         items={menuItems}
         onClick={handleMenuClick}
         className={styles.menu}

@@ -25,10 +25,12 @@ const statusMap: Record<string, { color: string; text: string }> = {
 };
 
 const roleMap: Record<string, { color: string; text: string }> = {
-  admin: { color: 'red', text: '管理员' },
-  editor: { color: 'blue', text: '编辑者' },
-  viewer: { color: 'default', text: '查看者' },
+  admin: { color: 'red', text: '超级管理员' },
+  ops_manager: { color: 'orange', text: '运营主管' },
   auditor: { color: 'purple', text: '审计员' },
+  editor: { color: 'blue', text: '运营编辑' },
+  cs_agent: { color: 'cyan', text: '客服专员' },
+  viewer: { color: 'default', text: '查看者' },
 };
 
 const UserManagement: React.FC = () => {
@@ -207,10 +209,9 @@ const UserManagement: React.FC = () => {
       label: '角色',
       render: (
         <Select placeholder="请选择" allowClear style={{ width: '100%' }}>
-          <Select.Option value="admin">管理员</Select.Option>
-          <Select.Option value="editor">编辑者</Select.Option>
-          <Select.Option value="viewer">查看者</Select.Option>
-          <Select.Option value="auditor">审计员</Select.Option>
+          {Object.entries(roleMap).map(([key, meta]) => (
+            <Select.Option key={key} value={key}>{meta.text}</Select.Option>
+          ))}
         </Select>
       ),
       span: 6,
@@ -275,10 +276,9 @@ const UserManagement: React.FC = () => {
             rules={[{ required: true, message: '请选择角色' }]}
           >
             <Select placeholder="请选择角色">
-              <Select.Option value="admin">管理员</Select.Option>
-              <Select.Option value="editor">编辑者</Select.Option>
-              <Select.Option value="viewer">查看者</Select.Option>
-              <Select.Option value="auditor">审计员</Select.Option>
+              {Object.entries(roleMap).map(([key, meta]) => (
+                <Select.Option key={key} value={key}>{meta.text}</Select.Option>
+              ))}
             </Select>
           </Form.Item>
           <Form.Item

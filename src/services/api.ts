@@ -1,5 +1,22 @@
 import request from './request';
-import type { LoginParams, LoginResult, UserInfo } from '@/types';
+import type {
+  LoginParams,
+  LoginResult,
+  UserInfo,
+  OrderRecord,
+  PaginatedData,
+  ShipmentRecord,
+  PaymentRecord,
+  RefundRecord,
+  ProductRecord,
+  ProductCategory,
+  MemberLevel,
+  MemberRecord,
+  CouponRecord,
+  PromotionRecord,
+  RoleRecord,
+  TodoItem,
+} from '@/types';
 
 /**
  * 认证相关 API
@@ -219,6 +236,31 @@ export const dashboardApi = {
   getRanking() {
     return request.get('/dashboard/ranking');
   },
+
+  /** 获取运营待办 */
+  getTodos() {
+    return request.get<TodoItem[]>('/dashboard/todos');
+  },
+
+  /** 订单状态分布 */
+  getOrderStatus() {
+    return request.get('/dashboard/order-status');
+  },
+
+  /** 支付渠道分布 */
+  getPaymentChannels() {
+    return request.get('/dashboard/payment-channels');
+  },
+
+  /** 最新订单 */
+  getRecentOrders() {
+    return request.get<Partial<OrderRecord>[]>('/dashboard/recent-orders');
+  },
+
+  /** 库存预警 */
+  getStockAlerts() {
+    return request.get('/dashboard/stock-alerts');
+  },
 };
 
 /**
@@ -227,12 +269,17 @@ export const dashboardApi = {
 export const orderApi = {
   /** 获取订单列表 */
   getList(params?: Record<string, unknown>) {
-    return request.get('/orders', { params });
+    return request.get<PaginatedData<OrderRecord>>('/orders', { params });
+  },
+
+  /** 订单统计 */
+  getStats() {
+    return request.get('/orders/stats');
   },
 
   /** 获取订单详情 */
   getDetail(id: string) {
-    return request.get(`/orders/${id}`);
+    return request.get<OrderRecord>(`/orders/${id}`);
   },
 
   /** 创建订单 */
@@ -248,6 +295,212 @@ export const orderApi = {
   /** 删除订单 */
   remove(id: string) {
     return request.delete(`/orders/${id}`);
+  },
+
+  /** 订单状态流转 */
+  transition(id: string, data: { action: string; [key: string]: unknown }) {
+    return request.post<OrderRecord>(`/orders/${id}/transition`, data);
+  },
+};
+
+/**
+ * 商品管理 API
+ */
+export const productApi = {
+  getList(params?: Record<string, unknown>) {
+    return request.get<PaginatedData<ProductRecord>>('/products', { params });
+  },
+  getStats() {
+    return request.get('/products/stats');
+  },
+  getDetail(id: string) {
+    return request.get<ProductRecord>(`/products/${id}`);
+  },
+  create(data: Record<string, unknown>) {
+    return request.post('/products', data);
+  },
+  update(id: string, data: Record<string, unknown>) {
+    return request.put(`/products/${id}`, data);
+  },
+  remove(id: string) {
+    return request.delete(`/products/${id}`);
+  },
+  transition(id: string, action: 'on_sale' | 'off_shelf') {
+    return request.post<ProductRecord>(`/products/${id}/transition`, { action });
+  },
+  adjustStock(id: string, data: { stock?: number; delta?: number }) {
+    return request.post<ProductRecord>(`/products/${id}/stock`, data);
+  },
+  getCategories() {
+    return request.get<ProductCategory[]>('/products/categories');
+  },
+  createCategory(data: Record<string, unknown>) {
+    return request.post('/products/categories', data);
+  },
+  updateCategory(id: string, data: Record<string, unknown>) {
+    return request.put(`/products/categories/${id}`, data);
+  },
+  removeCategory(id: string) {
+    return request.delete(`/products/categories/${id}`);
+  },
+};
+
+/**
+ * 物流管理 API
+ */
+export const logisticsApi = {
+  getList(params?: Record<string, unknown>) {
+    return request.get<PaginatedData<ShipmentRecord>>('/logistics', { params });
+  },
+  getStats() {
+    return request.get('/logistics/stats');
+  },
+  getDetail(id: string) {
+    return request.get<ShipmentRecord>(`/logistics/${id}`);
+  },
+  getCompanies() {
+    return request.get<Array<{ name: string; code: string }>>('/logistics/companies');
+  },
+  transition(id: string, data: { action: string; location?: string; remark?: string }) {
+    return request.post<ShipmentRecord>(`/logistics/${id}/transition`, data);
+  },
+  create(data: Record<string, unknown>) {
+    return request.post('/logistics', data);
+  },
+};
+
+/**
+ * 支付管理 API
+ */
+export const paymentApi = {
+  getList(params?: Record<string, unknown>) {
+    return request.get<PaginatedData<PaymentRecord>>('/payments', { params });
+  },
+  getStats() {
+    return request.get('/payments/stats');
+  },
+  getDetail(id: string) {
+    return request.get<PaymentRecord>(`/payments/${id}`);
+  },
+  transition(id: string, data: { action: string; remark?: string }) {
+    return request.post<PaymentRecord>(`/payments/${id}/transition`, data);
+  },
+};
+
+/**
+ * 退款售后 API
+ */
+export const refundApi = {
+  getList(params?: Record<string, unknown>) {
+    return request.get<PaginatedData<RefundRecord>>('/refunds', { params });
+  },
+  getStats() {
+    return request.get('/refunds/stats');
+  },
+  getDetail(id: string) {
+    return request.get<RefundRecord>(`/refunds/${id}`);
+  },
+  create(data: Record<string, unknown>) {
+    return request.post('/refunds', data);
+  },
+  transition(id: string, data: { action: string; rejectReason?: string; remark?: string }) {
+    return request.post<RefundRecord>(`/refunds/${id}/transition`, data);
+  },
+};
+
+/**
+ * 会员管理 API
+ */
+export const memberApi = {
+  getList(params?: Record<string, unknown>) {
+    return request.get<PaginatedData<MemberRecord>>('/members', { params });
+  },
+  getStats() {
+    return request.get('/members/stats');
+  },
+  getDetail(id: string) {
+    return request.get<MemberRecord>(`/members/${id}`);
+  },
+  create(data: Record<string, unknown>) {
+    return request.post('/members', data);
+  },
+  update(id: string, data: Record<string, unknown>) {
+    return request.put(`/members/${id}`, data);
+  },
+  remove(id: string) {
+    return request.delete(`/members/${id}`);
+  },
+  changeLevel(id: string, data: { levelCode: string; reason?: string }) {
+    return request.post<MemberRecord>(`/members/${id}/level`, data);
+  },
+  adjustPoints(id: string, data: { delta: number; reason?: string }) {
+    return request.post<MemberRecord>(`/members/${id}/points`, data);
+  },
+};
+
+/**
+ * 会员等级 API
+ */
+export const memberLevelApi = {
+  getList() {
+    return request.get<MemberLevel[]>('/member-levels');
+  },
+  create(data: Record<string, unknown>) {
+    return request.post('/member-levels', data);
+  },
+  update(id: string, data: Record<string, unknown>) {
+    return request.put(`/member-levels/${id}`, data);
+  },
+  remove(id: string) {
+    return request.delete(`/member-levels/${id}`);
+  },
+};
+
+/**
+ * 优惠券 API
+ */
+export const couponApi = {
+  getList(params?: Record<string, unknown>) {
+    return request.get<PaginatedData<CouponRecord>>('/coupons', { params });
+  },
+  getStats() {
+    return request.get('/coupons/stats');
+  },
+  create(data: Record<string, unknown>) {
+    return request.post('/coupons', data);
+  },
+  update(id: string, data: Record<string, unknown>) {
+    return request.put(`/coupons/${id}`, data);
+  },
+  remove(id: string) {
+    return request.delete(`/coupons/${id}`);
+  },
+  transition(id: string, action: string) {
+    return request.post<CouponRecord>(`/coupons/${id}/transition`, { action });
+  },
+};
+
+/**
+ * 营销活动 API
+ */
+export const promotionApi = {
+  getList(params?: Record<string, unknown>) {
+    return request.get<PaginatedData<PromotionRecord>>('/promotions', { params });
+  },
+  getStats() {
+    return request.get('/promotions/stats');
+  },
+  create(data: Record<string, unknown>) {
+    return request.post('/promotions', data);
+  },
+  update(id: string, data: Record<string, unknown>) {
+    return request.put(`/promotions/${id}`, data);
+  },
+  remove(id: string) {
+    return request.delete(`/promotions/${id}`);
+  },
+  transition(id: string, action: string) {
+    return request.post<PromotionRecord>(`/promotions/${id}/transition`, { action });
   },
 };
 
@@ -308,6 +561,18 @@ export const customerApi = {
   /** 删除客户 */
   remove(id: string) {
     return request.delete(`/customers/${id}`);
+  },
+};
+
+/**
+ * 系统设置 API
+ */
+export const settingsApi = {
+  get() {
+    return request.get<Record<string, unknown>>('/settings');
+  },
+  update(data: Record<string, unknown>) {
+    return request.put<Record<string, unknown>>('/settings', data);
   },
 };
 

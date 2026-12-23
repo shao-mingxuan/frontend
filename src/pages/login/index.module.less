@@ -9,7 +9,7 @@
 }
 
 .loginContainer {
-  width: 400px;
+  width: 420px;
 }
 
 .loginHeader {
@@ -34,6 +34,42 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 
   :global(.ant-card-body) {
-    padding: 32px;
+    padding: 28px 32px;
   }
+}
+
+.demoAccounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.demoItem {
+  padding: 8px;
+  border-radius: 6px;
+  background: #f5f7fa;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #1890ff;
+    background: #e6f4ff;
+  }
+}
+
+.demoLabel {
+  font-size: 13px;
+  color: #262626;
+  font-weight: 500;
+}
+
+.demoDesc {
+  font-size: 11px;
+  color: #8c8c8c;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
