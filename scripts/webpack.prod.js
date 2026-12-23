@@ -87,7 +87,7 @@ module.exports = (env) =>
     },
     plugins: [
       new webpack.DefinePlugin({
-        'process.env.API_BASE_URL': JSON.stringify(envVars.API_BASE_URL || process.env.API_BASE_URL || '/api'),
+        'process.env.API_BASE_URL': JSON.stringify(process.env.API_BASE_URL || envVars.API_BASE_URL || '/api'),
       }),
       new MiniCssExtractPlugin({
         filename: 'css/[name].[contenthash:8].css',
