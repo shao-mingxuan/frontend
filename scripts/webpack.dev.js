@@ -1,10 +1,20 @@
 const { merge } = require('webpack-merge');
 const common = require('./webpack.common.js');
 const themeConfig = require('./theme.config');
+const webpack = require('webpack');
 
 module.exports = merge(common, {
   mode: 'development',
   devtool: 'eval-cheap-module-source-map',
+  // 固定以根路径加载资源，避免直接访问 /trade/order 等嵌套路由时脚本相对路径错误
+  output: {
+    publicPath: '/',
+  },
+  plugins: [
+    new webpack.DefinePlugin({
+      'process.env.API_BASE_URL': JSON.stringify(process.env.API_BASE_URL || '/api'),
+    }),
+  ],
   cache: {
     type: 'filesystem',
     buildDependencies: {
