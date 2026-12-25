@@ -14,12 +14,7 @@
     "lint": "eslint src --ext .ts,.tsx --fix",
     "type-check": "tsc --noEmit",
     "size": "size-limit",
-    "preview": "npm run build && http-server dist -p 8080 -o",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
-    "test:e2e:report": "playwright show-report",
-    "crawl": "node scripts/crawler/index.mjs",
-    "crawl:admin": "node scripts/crawler/index.mjs --mode admin"
+    "preview": "npm run build && http-server dist -p 8080 -o"
   },
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
@@ -42,7 +37,6 @@
     "@babel/preset-react": "^7.24.7",
     "@babel/preset-typescript": "^7.24.7",
     "@babel/runtime": "^7.25.4",
-    "@playwright/test": "^1.66.1",
     "@size-limit/file": "^13.0.3",
     "@types/node": "^26.1.2",
     "@types/nprogress": "^0.2.3",
