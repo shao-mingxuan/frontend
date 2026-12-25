@@ -4,3 +4,9 @@ dist/
 *.log
 .env.local
 .env.*.local
+
+# Playwright / 爬虫产物
+test-results/
+playwright-report/
+blob-report/
+crawler-output/

@@ -148,7 +148,7 @@ src/
 1. 页面通过 `services/api.ts` 中对应的 `xxxApi` 调用接口。
 2. [request.ts](src/services/request.ts) 自动注入 `Authorization: Bearer <token>`，统一解包 `{ code, success, data, message }`，401 时使用 refreshToken 刷新并重试队列。
 3. 开发环境 `/api` 通过 webpack devServer 代理到 `http://localhost:3001`。
-4. 生产环境接口地址来自 `.env.production` 的 `API_BASE_URL`，由 webpack `DefinePlugin` 注入。
+4. 生产环境接口地址由部署平台环境变量 `API_BASE_URL`（如 Vercel 项目环境变量）提供，由 webpack `DefinePlugin` 注入；未配置时回退为 `/api`。
 5. 列表页统一通过 `SearchTable` 的 `fetchData(params)` 返回 `{ list, total, current, pageSize }`；搜索、分页、排序参数直接透传后端。
 6. 状态流转操作完成后统一刷新列表、顶部统计与当前详情抽屉。
 
