@@ -1,4 +1,5 @@
 import request from './request';
+import { APP_CONFIG } from '@/config';
 import type {
   LoginParams,
   LoginResult,
@@ -598,5 +599,82 @@ export const logApi = {
   /** 清空登录日志 */
   clearLoginLogs() {
     return request.delete('/logs/login');
+  },
+};
+
+/**
+ * 文件管理 API
+ */
+export const fileApi = {
+  /** 获取文件列表 */
+  getList(params?: Record<string, unknown>) {
+    return request.get('/files', { params });
+  },
+
+  /** 上传文件（支持多文件） */
+  upload(files: File[]) {
+    const formData = new FormData();
+    files.forEach((file) => formData.append('files', file));
+    return request.post('/files/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+  },
+
+  /** 重命名单个文件 */
+  rename(id: string, name: string) {
+    return request.put(`/files/${id}/rename`, { name });
+  },
+
+  /** 批量重命名（prefix 前缀编号 / replace 查找替换） */
+  batchRename(data: {
+    ids: string[];
+    mode: 'prefix' | 'replace';
+    prefix?: string;
+    start?: number;
+    padding?: number;
+    search?: string;
+    replace?: string;
+  }) {
+    return request.post('/files/batch-rename', data);
+  },
+
+  /** 删除文件 */
+  remove(id: string) {
+    return request.delete(`/files/${id}`);
+  },
+
+  /** 下载文件内容 */
+  async download(id: string): Promise<Blob> {
+    const token = localStorage.getItem(APP_CONFIG.TOKEN_KEY);
+    const res = await fetch(`${APP_CONFIG.API_BASE_URL}/files/${id}/download`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error('下载失败');
+    return res.blob();
+  },
+};
+
+/**
+ * 邮件通知 API（模拟发送）
+ */
+export const emailApi = {
+  /** 获取邮件记录列表 */
+  getList(params?: Record<string, unknown>) {
+    return request.get('/emails', { params });
+  },
+
+  /** 发送邮件（支持多个收件人） */
+  send(data: {
+    to: string[];
+    subject: string;
+    content: string;
+    attachmentIds?: string[];
+  }) {
+    return request.post('/emails/send', data);
+  },
+
+  /** 删除邮件记录 */
+  remove(id: string) {
+    return request.delete(`/emails/${id}`);
   },
 };

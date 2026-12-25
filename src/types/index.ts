@@ -25,4 +25,6 @@ export type {
   RoleRecord,
   PermissionRecord,
   TodoItem,
+  FileRecord,
+  EmailRecord,
 } from './ecommerce';

@@ -257,3 +257,29 @@ export interface TodoItem {
   type: 'warning' | 'error' | 'processing' | string;
   desc?: string;
 }
+
+export interface FileRecord {
+  id: string;
+  name: string;
+  ext: string;
+  size: number;
+  mimeType: string;
+  uploader: string;
+  createdAt: string;
+  updatedAt: string;
+  [key: string]: unknown;
+}
+
+export interface EmailRecord {
+  id: string;
+  to: string;
+  subject: string;
+  content: string;
+  attachmentIds: string[];
+  attachmentNames: string[];
+  status: string;
+  sender: string;
+  sentAt: string;
+  createdAt: string;
+  [key: string]: unknown;
+}

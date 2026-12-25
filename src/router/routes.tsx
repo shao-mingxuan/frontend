@@ -26,6 +26,9 @@ import {
   TagsOutlined,
   FireOutlined,
   BookOutlined,
+  FolderOutlined,
+  FolderOpenOutlined,
+  MailOutlined,
 } from '@ant-design/icons';
 import type { RouteConfig } from '@/types';
 
@@ -150,6 +153,28 @@ export const routeConfigs: RouteConfig[] = [
     icon: React.createElement(FileTextOutlined),
     component: React.lazy(() => import('@/pages/content')),
     authority: ['admin', 'content:read'],
+  },
+  {
+    path: '/resource',
+    name: '资源管理',
+    icon: React.createElement(FolderOutlined),
+    authority: ['admin', 'file:read', 'email:read'],
+    children: [
+      {
+        path: '/resource/file',
+        name: '文件管理',
+        icon: React.createElement(FolderOpenOutlined),
+        component: React.lazy(() => import('@/pages/resource/File')),
+        authority: ['admin', 'file:read'],
+      },
+      {
+        path: '/resource/email',
+        name: '邮件通知',
+        icon: React.createElement(MailOutlined),
+        component: React.lazy(() => import('@/pages/resource/Email')),
+        authority: ['admin', 'email:read'],
+      },
+    ],
   },
   {
     path: '/user',

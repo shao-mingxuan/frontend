@@ -28,10 +28,14 @@ interface SearchTableProps<T extends Record<string, unknown>>
   showBatchDelete?: boolean;
   /** 批量删除点击事件 */
   onBatchDelete?: (keys: React.Key[]) => void;
+  /** 选中项变化回调 */
+  onSelectionChange?: (keys: React.Key[]) => void;
   /** 操作列渲染 */
   toolbarExtra?: React.ReactNode;
   /** 刷新引用：外部通过 refreshRef.current?.() 触发当前条件刷新 */
   refreshRef?: React.MutableRefObject<(() => void) | null>;
+  /** 清空选中引用：外部通过 clearSelectionRef.current?.() 清空行选择 */
+  clearSelectionRef?: React.MutableRefObject<(() => void) | null>;
 }
 
 /**
@@ -47,8 +51,10 @@ function SearchTable<T extends Record<string, unknown>>({
   onAdd,
   showBatchDelete = true,
   onBatchDelete,
+  onSelectionChange,
   toolbarExtra,
   refreshRef,
+  clearSelectionRef,
   columns,
   ...restProps
 }: SearchTableProps<T>) {
@@ -133,6 +139,14 @@ function SearchTable<T extends Record<string, unknown>>({
     [searchParams, loadData]
   );
 
+  const handleSelectionChange = useCallback(
+    (keys: React.Key[]) => {
+      setSelectedRowKeys(keys);
+      onSelectionChange?.(keys);
+    },
+    [onSelectionChange]
+  );
+
   /** 批量删除 */
   const handleBatchDelete = useCallback(() => {
     if (selectedRowKeys.length === 0) {
@@ -145,10 +159,10 @@ function SearchTable<T extends Record<string, unknown>>({
       okType: 'danger',
       onOk: () => {
         onBatchDelete?.(selectedRowKeys);
-        setSelectedRowKeys([]);
+        handleSelectionChange([]);
       },
     });
-  }, [selectedRowKeys, onBatchDelete]);
+  }, [selectedRowKeys, onBatchDelete, handleSelectionChange]);
 
   // 防抖搜索
   const { run: debouncedSearch } = useDebounceFn(handleSearch, { wait: 300 });
@@ -157,6 +171,10 @@ function SearchTable<T extends Record<string, unknown>>({
   React.useEffect(() => {
     loadData({ current: 1, pageSize: 20 });
   }, []);
+
+  if (clearSelectionRef) {
+    clearSelectionRef.current = () => handleSelectionChange([]);
+  }
 
   // 向外部暴露刷新方法
   if (refreshRef) {
@@ -170,7 +188,7 @@ function SearchTable<T extends Record<string, unknown>>({
 
   const rowSelection = {
     selectedRowKeys,
-    onChange: (keys: React.Key[]) => setSelectedRowKeys(keys),
+    onChange: handleSelectionChange,
   };
 
   return (
