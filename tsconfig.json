@@ -30,6 +30,6 @@
       "@mock/*": ["mock/*"]
     }
   },
-  "include": ["src", "global.d.ts"],
+  "include": ["src", "tests", "global.d.ts"],
   "exclude": ["node_modules", "dist"]
 }

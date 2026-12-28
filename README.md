@@ -145,6 +145,16 @@ src/
 └── index.tsx                   # 应用入口
 ```
 
+测试目录与源码分开，按类型划分：
+
+```
+tests/
+├── unit/                       # Vitest 单元测试，镜像 src 目录结构
+│   ├── config/business.test.ts
+│   └── utils/index.test.ts
+└── e2e/                        # E2E 测试说明（Playwright 用例位于独立项目 ../e2e-tests）
+```
+
 ## 数据流与请求约定
 
 1. 页面通过 `services/api.ts` 中对应的 `xxxApi` 调用接口。
@@ -171,6 +181,11 @@ npm run type-check # TypeScript 类型检查
 npm run build      # 生产构建，产物输出至 dist/
 npm run lint       # ESLint 修复
 npm run preview    # 构建并本地预览 dist
+
+# 测试命令
+npm run test:unit        # Vitest 单元测试（tests/unit）
+npm run test:unit:watch  # Vitest 监听模式
+npm run test:e2e         # 调用独立项目 ../e2e-tests 的 Playwright E2E 测试
 ```
 
 ## 开发约定

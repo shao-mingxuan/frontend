@@ -13,6 +13,9 @@
     "build:analyze": "webpack --mode production --config scripts/webpack.prod.js --env analyze",
     "lint": "eslint src --ext .ts,.tsx --fix",
     "type-check": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:e2e": "npm --prefix ../e2e-tests run test:e2e",
     "size": "size-limit",
     "preview": "npm run build && http-server dist -p 8080 -o"
   },
@@ -69,6 +72,7 @@
     "style-loader": "^4.0.0",
     "terser-webpack-plugin": "^5.3.10",
     "typescript": "^5.5.4",
+    "vitest": "^5.1.2",
     "webpack": "^5.53.0",
     "webpack-bundle-analyzer": "^4.10.2",
     "webpack-cli": "^5.1.4",
