@@ -51,6 +51,11 @@
   white-space: nowrap;
 }
 
+// 全屏过渡必须覆盖仍处于提交状态的确认弹窗。
+.logoutLoading:global(.ant-spin-fullscreen) {
+  z-index: 1001;
+}
+
 .breadcrumb {
   margin-left: 8px;
   font-size: 14px;

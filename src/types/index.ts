@@ -1,3 +1,4 @@
+export type { ResourceAnalyticsData, ResourceAnalyticsDays } from './resourceAnalytics';
 export type {
   UserInfo,
   LoginParams,

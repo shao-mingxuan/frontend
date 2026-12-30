@@ -10,7 +10,7 @@
 | UI | Ant Design 5 + @ant-design/icons |
 | 路由 | React Router 6（路由懒加载 + 权限守卫） |
 | 状态管理 | Zustand |
-| 请求 | Axios（统一响应拦截、Token 刷新队列） |
+| 请求 | Axios（统一响应拦截、共享 Promise 刷新与跨会话保护） |
 | 图表 | ECharts + echarts-for-react |
 | 时间处理 | dayjs |
 | 样式 | Less + CSS Modules |
@@ -26,7 +26,7 @@
 | 会员中心 | `/member` | 会员列表 `/member/list`、会员等级 `/member/level` | 会员检索排序、等级标签、调级、积分调整、会员详情与最近订单；会员等级阶梯、成长值门槛、折扣与权益配置 |
 | 营销中心 | `/marketing` | 优惠券 `/marketing/coupon`、营销活动 `/marketing/promotion` | 优惠券与活动 CRUD、发布/暂停/恢复/结束状态流转、发放核销与预算进度 |
 | 内容管理 | `/content` | 内容管理 | 文章/资讯的搜索、新增、编辑、发布状态管理 |
-| 资源管理 | `/resource` | 文件管理 `/resource/file`、邮件通知 `/resource/email` | 真实文件上传/下载/删除、单文件重命名、批量重命名（前缀编号 / 查找替换）；模拟发送邮件（多收件人、可选附件）、发送记录查询与删除 |
+| 资源管理 | `/resource` | 文件管理 `/resource/file`、邮件通知 `/resource/email`、资源分析 `/resource/analytics` | 真实文件上传/下载/删除、单文件重命名、批量重命名；模拟发送邮件与记录管理；7/30/90 天上传、邮件、类型、收件人及数据质量分析（同时需要文件与邮件查看权限） |
 | 用户管理 | `/user` | 用户列表 `/user/list`、个人中心 `/user/profile` | 后台账号管理、角色分配、状态管理、个人资料 |
 | 系统管理 | `/system` | 角色管理 `/system/role`、权限管理 `/system/permission`、字典管理 `/system/dict`、部门管理 `/system/dept`、菜单管理 `/system/menu` | 角色 L1–L5 分级、数据范围、权限树分配、权限码管理、字典/部门/菜单配置（仅 admin） |
 | 日志管理 | `/log` | 操作日志 `/log/operation`、登录日志 `/log/login` | 操作与登录审计日志查询、清空（admin 或 `log:read`） |

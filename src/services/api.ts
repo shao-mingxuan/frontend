@@ -17,6 +17,8 @@ import type {
   PromotionRecord,
   RoleRecord,
   TodoItem,
+  ResourceAnalyticsData,
+  ResourceAnalyticsDays,
 } from '@/types';
 
 /**
@@ -599,6 +601,13 @@ export const logApi = {
   /** 清空登录日志 */
   clearLoginLogs() {
     return request.delete('/logs/login');
+  },
+};
+
+/** 资源分析 API：文件和模拟邮件记录的只读聚合。 */
+export const resourceAnalyticsApi = {
+  get(days: ResourceAnalyticsDays, signal?: AbortSignal) {
+    return request.get<ResourceAnalyticsData>('/resource-analytics', { params: { days }, signal });
   },
 };
 

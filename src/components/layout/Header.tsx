@@ -1,5 +1,6 @@
 import React from 'react';
-import { Layout, Dropdown, Avatar, Space, theme } from 'antd';
+import { createPortal } from 'react-dom';
+import { Layout, Dropdown, Avatar, Modal, Space, Spin, theme } from 'antd';
 import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
@@ -15,21 +16,29 @@ import { APP_CONFIG } from '@/config';
 import styles from './Header.module.less';
 
 const { Header: AntHeader } = Layout;
+const LOGOUT_LOADING_DELAY = 200;
 
 const Header: React.FC = () => {
   const navigate = useNavigate();
   const { siderCollapsed, toggleSider } = useAppStore();
   const { userInfo, clearAuthInfo } = useAuthStore();
   const { token: themeToken } = theme.useToken();
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = React.useState(false);
+  const [isLoggingOut, setIsLoggingOut] = React.useState(false);
+  const logoutInFlight = React.useRef(false);
 
   const handleLogout = async () => {
+    if (logoutInFlight.current) return;
+    logoutInFlight.current = true;
+    setIsLoggingOut(true);
+
     try {
       await authApi.logout();
     } catch {
       // 即使 API 失败也清除本地状态
     }
     clearAuthInfo();
-    navigate(APP_CONFIG.LOGIN_PATH);
+    navigate(APP_CONFIG.LOGIN_PATH, { replace: true });
   };
 
   const userMenuItems = [
@@ -51,7 +60,7 @@ const Header: React.FC = () => {
       icon: <LogoutOutlined />,
       label: '退出登录',
       danger: true,
-      onClick: handleLogout,
+      onClick: () => setLogoutConfirmOpen(true),
     },
   ];
 
@@ -88,6 +97,37 @@ const Header: React.FC = () => {
           </span>
         </Dropdown>
       </div>
+
+      <Modal
+        title="退出登录"
+        open={logoutConfirmOpen}
+        onOk={handleLogout}
+        onCancel={() => {
+          if (!logoutInFlight.current) setLogoutConfirmOpen(false);
+        }}
+        okText="确认退出"
+        cancelText="取消"
+        okButtonProps={{ danger: true }}
+        cancelButtonProps={{ disabled: isLoggingOut }}
+        confirmLoading={isLoggingOut}
+        closable={!isLoggingOut}
+        keyboard={!isLoggingOut}
+        maskClosable={false}
+        centered
+      >
+        确认退出当前账号？退出后需要重新登录。
+      </Modal>
+
+      {isLoggingOut && createPortal(
+        <Spin
+          fullscreen
+          size="large"
+          delay={LOGOUT_LOADING_DELAY}
+          tip="正在退出登录…"
+          rootClassName={styles.logoutLoading}
+        />,
+        document.body,
+      )}
     </AntHeader>
   );
 };

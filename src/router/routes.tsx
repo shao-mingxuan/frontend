@@ -31,6 +31,8 @@ import {
   MailOutlined,
 } from '@ant-design/icons';
 import type { RouteConfig } from '@/types';
+import { useAuthStore } from '@/store/auth.store';
+import { canReadResourceAnalytics } from '@/utils/resourceAnalytics';
 
 /**
  * 路由配置表
@@ -173,6 +175,17 @@ export const routeConfigs: RouteConfig[] = [
         icon: React.createElement(MailOutlined),
         component: React.lazy(() => import('@/pages/resource/Email')),
         authority: ['admin', 'email:read'],
+      },
+      {
+        path: '/resource/analytics',
+        name: '资源分析',
+        icon: React.createElement(DashboardOutlined),
+        component: React.lazy(() => import('@/pages/resource/Analytics')),
+        authority: ['admin', 'file:read'],
+        // Existing authority arrays use OR; gate this menu only with the required AND.
+        get hideInMenu() {
+          return !canReadResourceAnalytics(useAuthStore.getState().userInfo);
+        },
       },
     ],
   },
